@@ -19,7 +19,7 @@ sourceSets.main.proto.srcDir '../app/src/main/proto'
 protobuf {
     protoc { artifact = 'com.google.protobuf:protoc:3.25.1' }
     plugins {
-        grpc { artifact = 'io.grpc:protoc-gen-grpc-java:1.81.0' }
+        grpc { artifact = 'io.grpc:protoc-gen-grpc-java:1.82.2' }
     }
     generateProtoTasks {
         all().each { task -> task.plugins { grpc {} } }
