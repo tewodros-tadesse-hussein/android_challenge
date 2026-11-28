@@ -7,6 +7,7 @@ import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 
 import com.example.androidchallenge.data.GreeterRepository;
+import com.example.androidchallenge.data.GreeterServiceConfig;
 import com.example.androidchallenge.data.GrpcGreeterRepository;
 
 import io.grpc.ManagedChannel;
@@ -25,7 +26,9 @@ public class ChallengeApplication extends Application {
             ManagedChannel channel = AndroidChannelBuilder
                     .usingBuilder(OkHttpChannelBuilder
                             .forAddress(BuildConfig.GREETER_HOST, BuildConfig.GREETER_PORT)
-                            .usePlaintext())
+                            .usePlaintext()
+                            .defaultServiceConfig(GreeterServiceConfig.retryOnUnavailable())
+                            .enableRetry())
                     .context(this)
                     .build();
             greeterRepository = new GrpcGreeterRepository(
