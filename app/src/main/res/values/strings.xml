@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Android Challenge</string>
+    <string name="title">Say hello to the Greeter</string>
+    <string name="name_hint">Your name</string>
+    <string name="name_helper">Optional. Leave empty to greet the world.</string>
+    <string name="action_say_hello">Say hello</string>
+    <string name="action_retry">Try again</string>
+    <string name="loading">Waiting for the server</string>
+    <string name="error_unavailable">Can\'t reach the server. Check your connection and that the server is running.</string>
+    <string name="error_timeout">The server took too long to answer. Please try again.</string>
+    <string name="error_server">Something went wrong on the server. Please try again.</string>
 </resources>
