@@ -13,18 +13,20 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
-import io.grpc.Channel;
+import io.grpc.ManagedChannel;
 import io.grpc.Status;
 
 public final class GrpcGreeterRepository implements GreeterRepository {
 
+    private final ManagedChannel channel;
     private final GreeterGrpc.GreeterFutureStub stub;
     private final Executor callbackExecutor;
     private final long deadlineMillis;
 
-    public GrpcGreeterRepository(@NonNull Channel channel,
+    public GrpcGreeterRepository(@NonNull ManagedChannel channel,
                                  @NonNull Executor callbackExecutor,
                                  long deadlineMillis) {
+        this.channel = channel;
         this.stub = GreeterGrpc.newFutureStub(channel);
         this.callbackExecutor = callbackExecutor;
         this.deadlineMillis = deadlineMillis;
@@ -33,6 +35,8 @@ public final class GrpcGreeterRepository implements GreeterRepository {
     @NonNull
     @Override
     public Cancellable sayHello(@NonNull String name, @NonNull Callback callback) {
+        // A user-initiated call should not fail fast just because the channel is still in reconnect backoff.
+        channel.resetConnectBackoff();
         HelloRequest request = HelloRequest.newBuilder().setName(name).build();
         ListenableFuture<HelloReply> future = stub
                 .withDeadlineAfter(deadlineMillis, TimeUnit.MILLISECONDS)
